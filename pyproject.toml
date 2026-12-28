@@ -1,0 +1,31 @@
+[project]
+name = "sre-remediation-agent"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi>=0.170.1",
+    "instructor>=1.18.0",
+    "langgraph>=1.3.6",
+    "langgraph-checkpoint-postgres>=3.3.0",
+    "logfire[fastapi,pydantic]>=6.3.0",
+    "openai>=3.76.1",
+    "psycopg[binary,pool]>=3.3.11",
+    "pydantic>=2.14.4",
+    "uvicorn>=0.58.0",
+]
+
+[project.scripts]
+sre-remediation-agent = "sre_remediation_agent:main"
+
+[build-system]
+requires = ["uv_build>=0.12.17,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+]
